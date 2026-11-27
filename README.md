@@ -127,6 +127,9 @@ Defaults: the CPU; on Bifrost the held-out corner and the training hop (`max_str
 python gnn_inference.py checkpoints/v3_lte_seed777/best.pth 5 test cuda dense:125
 ```
 
+A third field in the grid name sets the height in Mm up to which the grid stays dense (4.5 by default), e.g. `dense:125:10` for atmospheres with cool plasma above 4.5 Mm.
+The scripts in `muram_offlimb/` use it to predict the populations of whole MURaM snapshots for off-limb Ca II K modelling (see `muram_offlimb/README.md`).
+
 The notebooks (`gnn_inference.ipynb`, `synthesis.ipynb`, ...) use the code of commit fbaba82, and `plot_scripts/plot_graph.py` illustrates the index-space graph of that code.
 
 ## Citation

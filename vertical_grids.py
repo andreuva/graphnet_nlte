@@ -36,13 +36,14 @@ def two_zone_grid(bottom, top, spacing_km, transition, n_sparse, dense_start):
 
 def fixed_grid(name, bottom, top):
     """
-    Validation and inference grids, 'family:km':
+    Validation and inference grids, 'family:km' or 'family:km:transition':
     'dense:60' = 60 km steps from the bottom level up to 4.5 Mm, then 7 coronal levels (the deployment grid, 93 levels
-    on Bifrost); 'two_zone:80' = the same with two sub-photospheric levels and the dense zone from DENSE_START_MM.
+    on Bifrost); 'two_zone:80' = the same with two sub-photospheric levels and the dense zone from DENSE_START_MM;
+    'dense:125:10' = the dense zone up to 10 Mm instead of 4.5 Mm (atmospheres with cool plasma above 4.5 Mm).
     """
-    family, km = name.split(':')
+    family, km, *transition = name.split(':')
     dense_start = {'dense': bottom, 'two_zone': DENSE_START_MM}[family]
-    return two_zone_grid(bottom, top, float(km), 4.5, 7, dense_start)
+    return two_zone_grid(bottom, top, float(km), float(transition[0]) if transition else 4.5, 7, dense_start)
 
 
 def random_grid(bottom, top):
